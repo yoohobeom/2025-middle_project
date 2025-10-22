@@ -1,0 +1,51 @@
+# ============================
+# 🌿 Spring MVC + Maven + Eclipse 프로젝트용 .gitignore
+# ============================
+
+# Eclipse 프로젝트 설정 파일 (개인 개발환경용이므로 제외)
+.classpath
+.project
+.settings/
+.springBeans
+
+# IntelliJ IDEA 설정 (팀원 중 IntelliJ 사용하는 경우 대비)
+.idea/
+*.iml
+out/
+
+# Maven 빌드 결과물 (자동 생성되므로 제외)
+target/
+
+# 로그 및 임시 파일
+*.log
+*.tmp
+*.bak
+
+# 운영체제(OS)에서 자동 생성되는 파일
+.DS_Store
+Thumbs.db
+
+# 컴파일된 클래스나 패키지 파일 (빌드 시 자동 생성)
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE 빌드 및 캐시 디렉토리
+bin/
+build/
+dist/
+.cache/
+
+# 환경 변수 또는 개인 설정 파일 (보안상 이유로 제외)
+.env
+*.properties
+*.yml
+*.yaml
+
+# VSCode 관련 설정 (선택적으로 제외)
+.vscode/
+
+# Mac 시스템에서 자동 생성되는 파일
+.Spotlight-V100
+.Trashes

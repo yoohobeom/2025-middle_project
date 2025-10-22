@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jsp">
+	
+	<select id="custlist" resultType="com.ict.jsp.vo.JspCustVO">
+		SELECT * FROM translate_customers 
+	</select>
+	
+	<select id="count" resultType="int">
+		SELECT count(*) FROM translate_customers 
+	</select>
+	
+	<!-- 페이징 : 원하는 만큼 추출 -->
+ 	<select id="page" parameterType="map"  resultType="com.ict.jsp.vo.JspCustVO">
+ 	    								<!-- order by t_idx ASC로 변경 -->
+ 	    select * from translate_customers order by t_idx ASC limit #{limit} offset #{offset}
+ 	</select> 
+ 									<!-- helpVO -->
+ 	<select id="helplist" resultType="com.ict.jsp.vo.JspHelpVO">
+		SELECT * FROM translate_help
+	</select>
+	
+	<insert id="signup" parameterType="com.ict.jsp.vo.JspCustVO">
+		INSERT INTO translate_customers( t_id, t_pw, t_name, t_email, t_phone, t_country, t_status ) 
+		VALUES( #{t_id}, #{t_pw}, #{t_name}, #{t_email}, #{t_phone}, #{t_country}, #{t_status} )
+	</insert>
+	
+																<!-- custVO -->
+																<!-- AND t_status 삭제-->
+	<select id="login" parameterType="com.ict.jsp.vo.JspCustVO" resultType="com.ict.jsp.vo.JspCustVO">
+		SELECT * FROM translate_customers WHERE t_id = #{t_id} 
+	</select>
+</mapper>
